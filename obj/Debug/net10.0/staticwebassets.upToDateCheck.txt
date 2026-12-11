@@ -1,0 +1,2 @@
+wwwroot\vue.global.js
+D:\pract\TrainingApi\TrainingApi\wwwroot\vue.global.js
