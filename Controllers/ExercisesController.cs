@@ -1,9 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TrainingApi.Models;
 
 namespace TrainingApi.Controllers;
 
+/// <summary>
+/// Контроллер управления упражнениями.
+/// </summary>
 [ApiController]
 [Route("api/[controller]")]
 public class ExercisesController : ControllerBase
@@ -15,14 +18,19 @@ public class ExercisesController : ControllerBase
         _db = db;
     }
 
-    // GET api/exercises
+    /// <summary>
+    /// Получить список всех упражнений.
+    /// </summary>
     [HttpGet]
     public async Task<ActionResult<List<Exercise>>> GetAll()
     {
         return await _db.Exercises.ToListAsync();
     }
 
-    // GET api/exercises/1
+    /// <summary>
+    /// Получить упражнение по ID.
+    /// </summary>
+    /// <param name="id">Идентификатор.</param>
     [HttpGet("{id}")]
     public async Task<ActionResult<Exercise>> GetById(int id)
     {
@@ -31,7 +39,9 @@ public class ExercisesController : ControllerBase
         return exercise;
     }
 
-    // POST api/exercises
+    /// <summary>
+    /// Создать упражнение.
+    /// </summary>
     [HttpPost]
     public async Task<ActionResult<Exercise>> Create(Exercise exercise)
     {
@@ -40,7 +50,10 @@ public class ExercisesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = exercise.Id }, exercise);
     }
 
-    // PUT api/exercises/1
+    /// <summary>
+    /// Обновить упражнение.
+    /// </summary>
+    /// <param name="id">Идентификатор.</param>
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, Exercise exercise)
     {
@@ -50,7 +63,10 @@ public class ExercisesController : ControllerBase
         return NoContent();
     }
 
-    // DELETE api/exercises/1
+    /// <summary>
+    /// Удалить упражнение.
+    /// </summary>
+    /// <param name="id">Идентификатор.</param>
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
