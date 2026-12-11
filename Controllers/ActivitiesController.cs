@@ -1,9 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TrainingApi.Models;
 
 namespace TrainingApi.Controllers;
 
+/// <summary>
+/// Контроллер управления активностями (записями тренировок).
+/// </summary>
 [ApiController]
 [Route("api/[controller]")]
 public class ActivitiesController : ControllerBase
@@ -15,14 +18,19 @@ public class ActivitiesController : ControllerBase
         _db = db;
     }
 
-    // GET api/activities
+    /// <summary>
+    /// Получить список всех активностей.
+    /// </summary>
     [HttpGet]
     public async Task<ActionResult<List<Activity>>> GetAll()
     {
         return await _db.Activities.Include(a => a.Exercise).ToListAsync();
     }
 
-    // GET api/activities/1
+    /// <summary>
+    /// Получить активность по ID.
+    /// </summary>
+    /// <param name="id">Идентификатор.</param>
     [HttpGet("{id}")]
     public async Task<ActionResult<Activity>> GetById(int id)
     {
@@ -31,7 +39,9 @@ public class ActivitiesController : ControllerBase
         return activity;
     }
 
-    // POST api/activities
+    /// <summary>
+    /// Создать активность. Лимит 1440 минут в день.
+    /// </summary>
     [HttpPost]
     public async Task<ActionResult<Activity>> Create(Activity activity)
     {
@@ -52,7 +62,10 @@ public class ActivitiesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = activity.Id }, activity);
     }
 
-    // PUT api/activities/1
+    /// <summary>
+    /// Обновить активность. Поле exerciseId менять нельзя.
+    /// </summary>
+    /// <param name="id">Идентификатор.</param>
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, Activity activity)
     {
@@ -88,7 +101,10 @@ public class ActivitiesController : ControllerBase
         return NoContent();
     }
 
-    // DELETE api/activities/1
+    /// <summary>
+    /// Удалить активность.
+    /// </summary>
+    /// <param name="id">Идентификатор.</param>
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -99,7 +115,10 @@ public class ActivitiesController : ControllerBase
         return NoContent();
     }
 
-    // GET api/activities/summary?date=2026-12-10
+    /// <summary>
+    /// Итоги дня: сумма минут и цвет стикера.
+    /// </summary>
+    /// <param name="date">Дата (yyyy-MM-dd).</param>
     [HttpGet("summary")]
     public async Task<ActionResult<object>> GetDaySummary([FromQuery] DateOnly? date)
     {
@@ -134,7 +153,10 @@ public class ActivitiesController : ControllerBase
         };
     }
 
-    // GET api/activities/summary/month?month=2026-12
+    /// <summary>
+    /// Итоги месяца: сумма минут и количество записей.
+    /// </summary>
+    /// <param name="month">Месяц (yyyy-MM).</param>
     [HttpGet("summary/month")]
     public async Task<ActionResult<object>> GetMonthSummary([FromQuery] string? month)
     {
