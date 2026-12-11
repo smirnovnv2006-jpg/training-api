@@ -4,6 +4,9 @@ using TrainingApi.Models;
 
 namespace TrainingApi.Controllers;
 
+/// <summary>
+/// Контроллер управления тренировочными программами.
+/// </summary>
 [ApiController]
 [Route("api/[controller]")]
 public class TrainingProgramsController : ControllerBase
@@ -15,14 +18,19 @@ public class TrainingProgramsController : ControllerBase
         _db = db;
     }
 
-    // GET api/trainingprograms
+    /// <summary>
+    /// Получить список всех программ.
+    /// </summary>
     [HttpGet]
     public async Task<ActionResult<List<TrainingProgram>>> GetAll()
     {
         return await _db.TrainingPrograms.ToListAsync();
     }
 
-    // GET api/trainingprograms/1
+    /// <summary>
+    /// Получить программу по ID.
+    /// </summary>
+    /// <param name="id">Идентификатор программы.</param>
     [HttpGet("{id}")]
     public async Task<ActionResult<TrainingProgram>> GetById(int id)
     {
@@ -31,7 +39,10 @@ public class TrainingProgramsController : ControllerBase
         return program;
     }
 
-    // POST api/trainingprograms
+    /// <summary>
+    /// Создать новую программу.
+    /// </summary>
+    /// <param name="program">Данные программы.</param>
     [HttpPost]
     public async Task<ActionResult<TrainingProgram>> Create(TrainingProgram program)
     {
@@ -40,7 +51,11 @@ public class TrainingProgramsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = program.Id }, program);
     }
 
-    // PUT api/trainingprograms/1
+    /// <summary>
+    /// Обновить программу.
+    /// </summary>
+    /// <param name="id">Идентификатор программы.</param>
+    /// <param name="program">Новые данные.</param>
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, TrainingProgram program)
     {
@@ -50,7 +65,10 @@ public class TrainingProgramsController : ControllerBase
         return NoContent();
     }
 
-    // DELETE api/trainingprograms/1
+    /// <summary>
+    /// Удалить программу.
+    /// </summary>
+    /// <param name="id">Идентификатор программы.</param>
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
